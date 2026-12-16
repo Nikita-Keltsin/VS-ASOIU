@@ -1,0 +1,30 @@
+[*] GTKWave save file — сортировка выбором (tb_sort.v), оценки «3» и «4»
+[dumpfile] "build/tb_sort.vcd"
+[timestart] 0
+[size] 1500 850
+*-16.000000 0
+@28
+tb_sort.clk
+tb_sort.rst
+@24
+tb_sort.STATE[2:0]
+@22
+tb_sort.PC[15:0]
+tb_sort.IR[31:0]
+@24
+tb_sort.R2_I[15:0]
+tb_sort.R3_J[15:0]
+tb_sort.R4_MIN[15:0]
+@28
+tb_sort.dut.dmem_we
+@22
+tb_sort.dut.dmem_addr[15:0]
+@424
+tb_sort.dut.dmem_wd[15:0]
+tb_sort.A0[15:0]
+tb_sort.A1[15:0]
+tb_sort.A2[15:0]
+tb_sort.A3[15:0]
+tb_sort.A6[15:0]
+@28
+tb_sort.halted

@@ -1,0 +1,182 @@
+Icarus Verilog -Wall: 0 предупреждений
+Verilator не установлен (brew install verilator) — пропуск
+python3 -m unittest tools/test_assembler.py
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.005s
+
+OK
+mkdir -p build
+python3 tools/assembler.py sw/sort.asm     -o build/sort --compare sw/sort_manual.bin
+sw/sort.asm: 23 команд, 11 слов данных -> build/sort.hex/.bin/.lst
+Сверка с эталоном sw/sort_manual.bin: 23 слов (ассемблер) / 23 слов (эталон)
+  000: 20100000  20100000  OK
+  001: 1071FFFF  1071FFFF  OK
+  002: 10200000  10200000  OK
+  003: 09027000  09027000  OK
+  004: 34000016  34000016  OK
+  005: 01420000  01420000  OK
+  006: 10320001  10320001  OK
+  007: 09031000  09031000  OK
+  008: 34000010  34000010  OK
+  009: 20530001  20530001  OK
+  00A: 20640001  20640001  OK
+  00B: 09056000  09056000  OK
+  00C: 3400000E  3400000E  OK
+  00D: 01430000  01430000  OK
+  00E: 10330001  10330001  OK
+  00F: 30000007  30000007  OK
+  010: 20520001  20520001  OK
+  011: 20640001  20640001  OK
+  012: 21620001  21620001  OK
+  013: 21540001  21540001  OK
+  014: 10220001  10220001  OK
+  015: 30000003  30000003  OK
+  016: FF000000  FF000000  OK
+РЕЗУЛЬТАТ: машинный код совпадает
+python3 tools/assembler.py sw/isa_test.asm -o build/isa_test
+sw/isa_test.asm: 137 команд, 0 слов данных -> build/isa_test.hex/.bin/.lst
+python3 tools/assembler.py sw/wash.asm     -o build/wash
+sw/wash.asm: 167 команд, 25 слов данных -> build/wash.hex/.bin/.lst
+python3 tools/assembler.py sw/mole.asm     -o build/mole
+sw/mole.asm: 125 команд, 20 слов данных -> build/mole.hex/.bin/.lst
+--- Сортировка выбором: ручной машинный код (оценка 3) ---
+iverilog -g2005 -Wall -I rtl -o build/tb_sort_manual.vvp -P tb_sort.ROM_FILE=\"sw/sort_manual.bin\" \
+	    -P tb_sort.ROM_BIN=1 -P tb_sort.VCD_FILE=\"build/tb_sort.vcd\" tb/tb_sort.v rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/data_ram.v rtl/instr_rom.v rtl/lfsr.v rtl/memory_top.v rtl/mmio.v rtl/program_counter.v rtl/register_file.v rtl/seg7_decoder.v rtl/soc_top.v rtl/timer_bank.v
+vvp -n build/tb_sort_manual.vvp
+WARNING: rtl/instr_rom.v:23: $readmemb(sw/sort_manual.bin): Not enough words in the file for the requested range [0:511].
+=== tb_sort: прошивка sw/sort_manual.bin ===
+VCD info: dumpfile build/tb_sort.vcd opened for output.
+  example (sort.asm)     N=10  тактов= 1781  OK
+  already sorted         N=10  тактов= 1733  OK
+  reversed               N=10  тактов= 1833  OK
+  all equal              N=10  тактов= 1733  OK
+  min/max int16          N=10  тактов= 1777  OK
+  empty (N=0)            N= 0  тактов=   23  OK
+  single (N=1)           N= 1  тактов=   23  OK
+  pair (N=2)             N= 2  тактов=  101  OK
+  random N=16            N=16  тактов= 4266  OK
+  random N=10            N=10  тактов= 1797  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1809  OK
+  random N=10            N=10  тактов= 1793  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1769  OK
+  random N=10            N=10  тактов= 1765  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1777  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1765  OK
+  random N=10            N=10  тактов= 1777  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1769  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1785  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1785  OK
+  random N=10            N=10  тактов= 1765  OK
+=== РЕЗУЛЬТАТ: PASS (29 массивов, 48906 тактов) ===
+tb/tb_sort.v:140: $finish called at 489635000 (1ps)
+--- Сортировка выбором: код из ассемблера (оценка 4) ---
+iverilog -g2005 -Wall -I rtl -o build/tb_sort_asm.vvp -P tb_sort.ROM_FILE=\"build/sort.hex\" \
+	    -P tb_sort.ROM_BIN=0 -P tb_sort.VCD_FILE=\"build/tb_sort_asm.vcd\" tb/tb_sort.v rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/data_ram.v rtl/instr_rom.v rtl/lfsr.v rtl/memory_top.v rtl/mmio.v rtl/program_counter.v rtl/register_file.v rtl/seg7_decoder.v rtl/soc_top.v rtl/timer_bank.v
+vvp -n build/tb_sort_asm.vvp
+WARNING: rtl/instr_rom.v:24: $readmemh(build/sort.hex): Not enough words in the file for the requested range [0:511].
+=== tb_sort: прошивка build/sort.hex ===
+VCD info: dumpfile build/tb_sort_asm.vcd opened for output.
+  example (sort.asm)     N=10  тактов= 1781  OK
+  already sorted         N=10  тактов= 1733  OK
+  reversed               N=10  тактов= 1833  OK
+  all equal              N=10  тактов= 1733  OK
+  min/max int16          N=10  тактов= 1777  OK
+  empty (N=0)            N= 0  тактов=   23  OK
+  single (N=1)           N= 1  тактов=   23  OK
+  pair (N=2)             N= 2  тактов=  101  OK
+  random N=16            N=16  тактов= 4266  OK
+  random N=10            N=10  тактов= 1797  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1809  OK
+  random N=10            N=10  тактов= 1793  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1769  OK
+  random N=10            N=10  тактов= 1765  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1777  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1765  OK
+  random N=10            N=10  тактов= 1777  OK
+  random N=10            N=10  тактов= 1781  OK
+  random N=10            N=10  тактов= 1769  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1785  OK
+  random N=10            N=10  тактов= 1789  OK
+  random N=10            N=10  тактов= 1785  OK
+  random N=10            N=10  тактов= 1765  OK
+=== РЕЗУЛЬТАТ: PASS (29 массивов, 48906 тактов) ===
+tb/tb_sort.v:140: $finish called at 489635000 (1ps)
+iverilog -g2005 -Wall -I rtl -o build/tb_isa.vvp tb/tb_isa.v rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/data_ram.v rtl/instr_rom.v rtl/lfsr.v rtl/memory_top.v rtl/mmio.v rtl/program_counter.v rtl/register_file.v rtl/seg7_decoder.v rtl/soc_top.v rtl/timer_bank.v
+vvp -n build/tb_isa.vvp
+WARNING: rtl/instr_rom.v:24: $readmemh(build/isa_test.hex): Not enough words in the file for the requested range [0:511].
+VCD info: dumpfile build/tb_isa.vcd opened for output.
+=== tb_isa: тест системы команд (495 тактов) ===
+  [80] ADD                          = 0008  OK
+  [81] SUB                          = 0002  OK
+  [82] AND                          = 0001  OK
+  [83] OR                           = 0007  OK
+  [84] XOR                          = 0006  OK
+  [85] NOT                          = fffa  OK
+  [86] SHL                          = 0028  OK
+  [87] SHR                          = 0002  OK
+  [88] ADDI                         = 0069  OK
+  [89] ANDI                         = 0004  OK
+  [8a] ORI                          = 0015  OK
+  [8b] XORI                         = 000a  OK
+  [8c] SHLI                         = 0050  OK
+  [8d] SHRI                         = 0001  OK
+  [8e] TIMER_TICK expired mask      = 8001  OK
+  [8f] TIMER_TICK decrement 3->2    = 0002  OK
+  [90] FLAGS/BEQ..BGEU (mask)       = 01ff  OK
+  [91] SW/LW base+offset            = 1234  OK
+  [92] CALL/RET                     = 0055  OK
+  [93] PUSH/POP                     = 1234  OK
+  [94] SP after PUSH/POP            = 00f0  OK
+  [95] JMP                          = 0077  OK
+  [96] RND (two values differ)      = 0001  OK
+  [97] MMIO SCORE R/W               = 1234  OK
+  [98] MMIO LEDS (8 bit)            = 00a5  OK
+  [99] MMIO KEYS                    = 0005  OK
+  [9a] R0 == 0                      = 0000  OK
+  [9b] LR (return address)          = 0054  OK
+  [9c] (reference: after_call)      = 0054  OK
+  [9d] ACTIVE mask                  = 0020  OK
+  [9e] TIMER_TICK Z flag (none)     = 0001  OK
+  [9f] TIMER_TICK expired 1->0      = 0020  OK
+  [a0] MMIO LED_G (16 bit)          = 01a5  OK
+  [a1] MMIO BTN                     = 0003  OK
+  FRAME strobe: 1  OK
+=== РЕЗУЛЬТАТ: PASS (36 проверок) ===
+tb/tb_isa.v:108: $finish called at 4965000 (1ps)
+python3 -m unittest -v tools/test_console.py
+test_hit_scores_and_flashes (tools.test_console.TestMole.test_hit_scores_and_flashes) ... ok
+test_idle_player_game_over_and_restart (tools.test_console.TestMole.test_idle_player_game_over_and_restart) ... ok
+test_initial_state (tools.test_console.TestMole.test_initial_state) ... ok
+test_miss_penalty_not_below_zero (tools.test_console.TestMole.test_miss_penalty_not_below_zero) ... ok
+test_mole_lifetime_is_exact (tools.test_console.TestMole.test_mole_lifetime_is_exact)
+Неубитый крот горит ровно life_tab[1] = 30 кадров и отнимает 1 жизнь. ... ok
+test_perfect_player_reaches_max_level (tools.test_console.TestMole.test_perfect_player_reaches_max_level) ... ok
+test_slow_player_respects_max_moles (tools.test_console.TestMole.test_slow_player_respects_max_moles) ... ok
+test_done_then_start_returns_to_idle (tools.test_console.TestWash.test_done_then_start_returns_to_idle) ... ok
+test_idle_display (tools.test_console.TestWash.test_idle_display) ... ok
+test_long_program_bcd_minutes (tools.test_console.TestWash.test_long_program_bcd_minutes) ... ok
+test_mode_cycles_programs (tools.test_console.TestWash.test_mode_cycles_programs) ... ok
+test_pause_freezes_time (tools.test_console.TestWash.test_pause_freezes_time) ... ok
+test_quick_program_full_cycle (tools.test_console.TestWash.test_quick_program_full_cycle) ... ok
+test_stop_resets (tools.test_console.TestWash.test_stop_resets) ... ok
+test_timer_counts_down (tools.test_console.TestWash.test_timer_counts_down) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.118s
+
+OK

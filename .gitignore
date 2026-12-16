@@ -1,0 +1,6 @@
+build/*.vvp
+build/*.vcd
+build/*.jsonl
+synth/*.json
+docs/src/headings.json
+__pycache__/

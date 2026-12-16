@@ -1,0 +1,26 @@
+[*] GTKWave save file — тест системы команд и TIMER_TICK (tb_isa.v)
+[dumpfile] "build/tb_isa.vcd"
+[timestart] 1250000
+[size] 1500 850
+*-16.000000 0
+@28
+tb_isa.clk
+@24
+tb_isa.STATE[2:0]
+@22
+tb_isa.PC[15:0]
+tb_isa.IR[31:0]
+@28
+tb_isa.dut.dmem_we
+@22
+tb_isa.dut.dmem_addr[15:0]
+@28
+tb_isa.dut.u_cpu.tt_tick
+tb_isa.dut.u_cpu.tt_expired[15:0]
+tb_isa.dut.u_mem.u_tmr.active[15:0]
+@22
+tb_isa.dut.u_cpu.aluout[15:0]
+tb_isa.dut.u_cpu.u_lfsr.q[15:0]
+@28
+tb_isa.FLAGS[3:0]
+tb_isa.halted

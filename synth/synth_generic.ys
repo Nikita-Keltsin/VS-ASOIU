@@ -1,0 +1,6 @@
+# Синтез в технологически-независимый базис Yosys (оценка сложности)
+read_verilog -I../rtl ../rtl/alu.v ../rtl/register_file.v ../rtl/program_counter.v ../rtl/control_unit.v ../rtl/lfsr.v ../rtl/instr_rom.v ../rtl/data_ram.v ../rtl/mmio.v ../rtl/timer_bank.v ../rtl/memory_top.v ../rtl/seg7_decoder.v ../rtl/cpu_core.v ../rtl/soc_top.v soc_fpga.v
+hierarchy -check -top soc_fpga
+synth -top soc_fpga
+check -assert
+stat

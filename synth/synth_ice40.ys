@@ -1,0 +1,5 @@
+# Синтез под ПЛИС Lattice iCE40 HX8K (открытый маршрут Yosys + nextpnr)
+read_verilog -I../rtl ../rtl/alu.v ../rtl/register_file.v ../rtl/program_counter.v ../rtl/control_unit.v ../rtl/lfsr.v ../rtl/instr_rom.v ../rtl/data_ram.v ../rtl/mmio.v ../rtl/timer_bank.v ../rtl/memory_top.v ../rtl/seg7_decoder.v ../rtl/cpu_core.v ../rtl/soc_top.v soc_fpga.v
+hierarchy -check -top soc_fpga
+synth_ice40 -top soc_fpga -json soc_ice40.json
+stat
