@@ -12,6 +12,11 @@
 | «4» | ассемблер + утилита № 23 «Стиральная машина» | `tools/assembler.py`, `sw/sort.asm` (сверка с машкодом), `sw/wash.asm` |
 | «5» | № 9 «Whack-a-Mole», инструкция `TIMER_TICK` | банк таймеров, `TIMER_TICK`, `RND`, `sw/mole.asm` |
 
+## Материалы для защиты
+
+- [Презентация (PPTX)](docs/Защита%20WAM-16.pptx)
+- [Расчётно-пояснительная записка (PDF)](docs/РПЗ%20WAM-16.pdf)
+
 ## Сборка из чистой копии
 
 Понадобятся Git, Make, Python 3 и Icarus Verilog с командой `vvp`.
